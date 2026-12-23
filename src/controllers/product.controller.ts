@@ -100,6 +100,28 @@ const productController = async(req:IncomingMessage,res:ServerResponse)=>{
         data: products[index],
    }),
     );
+  }else if (method === "DELETE" && id !== null) {
+    const products =productService()
+    const index=products.findIndex((p: Iproduct) => p.id === id);
+      if (index < 0) { 
+        
+        res.writeHead(404, {"content-type" : "application/json"}); //404 is created CURD number
+    res.end(
+      JSON.stringify({
+        message:"product not found",
+        // data: newProduct,
+   }),
+    );
+      }
+      const arr = ["a", "b", "c"]
+      //3:15
+         
+    res.writeHead(200,{"content-type" : "application/json"}); //201 is created CURD number
+    res.end(JSON.stringify({
+        message:"product delete succesfully",
+        // data: products[index],
+   }),
+    );
   }
 };
 export default productController;
