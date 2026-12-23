@@ -113,7 +113,9 @@ const productController = async(req:IncomingMessage,res:ServerResponse)=>{
    }),
     );
       }
-      const arr = ["a", "b", "c"]
+      const arr = ["a", "b", "c"];
+      console.log(arr.splice(1,2));
+      
       //3:15
          
     res.writeHead(200,{"content-type" : "application/json"}); //201 is created CURD number
