@@ -114,7 +114,10 @@ const productController = async(req:IncomingMessage,res:ServerResponse)=>{
     );
       }
       const arr = ["a", "b", "c"];
-      console.log(arr.splice(1,2));
+      arr.splice(2, 1)
+      // console.log(arr);
+      // console.log(index);
+      products.splice(index,1)
       
       //3:15
          
