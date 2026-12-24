@@ -14,6 +14,7 @@ const productController = async(req:IncomingMessage,res:ServerResponse)=>{
     const urlParams = url?.split('/');
     // ["", "products", "1"]
     const id = urlParams && urlParams[1] === "products" ? Number(urlParams[2]): null;
+    
     // console.log(id);
     
 //get all product
@@ -42,6 +43,18 @@ const productController = async(req:IncomingMessage,res:ServerResponse)=>{
   } else if(method === "GET" && id !== null) {    
     const products = productService(); // [{},{},{}]
     const product = products.find((p: Iproduct ) => p.id === id)
+// console.log(product);
+
+    if (!product) {         
+    res.writeHead(404, {"content-type" : "application/json"}); //404 is created CURD number
+    res.end(
+      JSON.stringify({
+        message:"product not found",
+        // data: newProduct,
+   }),
+    );
+      }
+
     res.writeHead(200,{"content-type" : "application/json"});
     res.end(JSON.stringify({
         message:"product retrive succesfully",
@@ -113,12 +126,12 @@ const productController = async(req:IncomingMessage,res:ServerResponse)=>{
    }),
     );
       }
-      const arr = ["a", "b", "c"];
-      arr.splice(2, 1)
+      // const arr = ["a", "b", "c"];
+      // arr.splice(2, 1)
       // console.log(arr);
       // console.log(index);
-      products.splice(index,1)
-      
+      products.splice(index,1);
+      createProduct(products);
       //3:15
          
     res.writeHead(200,{"content-type" : "application/json"}); //201 is created CURD number
